@@ -493,6 +493,7 @@ var AcademyModule = (function () {
     var box = document.getElementById('acMain');
     if (!box || !cur || cur.outlineOnly) return;
     var meta = findMeta(cur.id);
+    var back = document.getElementById('quickBack'); if (back) back.href = '#/academy/' + cur.id;
     var pages = buildPages(cur);
     var total = pages.length;
     if (curPage < 0) curPage = 0;
@@ -589,7 +590,7 @@ var AcademyModule = (function () {
         var tg = (e.target && e.target.tagName) || '';
         if (tg === 'TEXTAREA' || tg === 'INPUT') return;
         var hash = (location.hash || '');
-        if (hash.indexOf('#/academy') < 0) return;
+        if (hash.indexOf('#/study') !== 0 || tg === 'SELECT') return;
         if (e.key === 'ArrowLeft') { goPage(curPage - 1); }
         else if (e.key === 'ArrowRight') { goPage(curPage + 1); }
       };
@@ -710,16 +711,8 @@ var AcademyModule = (function () {
     if (firstReady) { cur = unitContent(firstReady.id); cur.outlineOnly = false; curPage = getPage(cur.id); }
 
     var h = '';
-    h += '<div class="h1"><span class="grad">学习学院</span> · 系统分层教学</div>';
-    h += '<div class="sub">' + courses().length + ' 门课 / ' + allUnits().length + ' 个单元，由浅入深。' +
-         '每单元固定 7 步（场景 → 核心图 → 例题 → 引导练习 → 独立变式 → 迁移产物 → 3 天后复测），' +
-         '<b>按内容量自动合成 2-4 页</b>，一页读完一块，不用来回滚。</div>';
-    h += '<div class="stats" id="acStats" style="margin-bottom:14px"></div>';
-    h += '<div class="card" style="margin-bottom:14px;padding:12px 15px"><div style="font-size:12px;color:var(--text2);line-height:1.9">' +
-         '📖 <b>怎么用</b>　左侧选课程与单元；右侧一页读完一整块（约「概念 / 例题+练习 / 动手+复测」），' +
-         '用<b>页签或 ← → 键</b>翻页，翻到哪页会被记住。练习页卡住时点「我需要提示」，有三级提示逐层给。<br>' +
-         '<span style="color:var(--text3)">学完只标「已学习」，<b>不代表已掌握</b> —— 掌握要看最后一页排的 3 天后复测。</span>'
-         + '</div></div>';
+    VIEW = 'unit';
+    h += '<div class="zr-back"><a id="quickBack" href="#/academy">← 简读版</a><span>完整讲义与选做练习</span></div>';
     h += '<div class="ix-togglebar">' +
          '<button class="btn primary" id="ixBtnUnit">单元</button>' +
          '<button class="btn ghost" id="ixBtnIndex">全局索引</button>' +

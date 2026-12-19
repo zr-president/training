@@ -213,7 +213,7 @@ var SQLModule = (function () {
 
     host.innerHTML =
       '<div class="h1"><span class="grad">SQL 训练场</span> · 用户增长</div>' +
-      '<div class="sub">在浏览器里跑真实 SQLite · 20 道题分 5 个难度层 · 自动判分 · 错题本 · 参考解附业务解读</div>' +
+      '<div class="sub">在浏览器里跑本地 SQLite · ' + SQL_QUESTIONS.length + ' 道题分 5 个难度层 · 自动判分 · 错题本 · 参考解附业务解读</div>' +
       '<div class="stats" id="sqlStats" style="margin-bottom:16px"></div>' +
       '<div id="engineStatus" class="loading"><span class="spin"></span>正在加载 SQL 引擎…</div>' +
       '<div class="lab" id="lab" style="display:none">' +
@@ -239,12 +239,12 @@ var SQLModule = (function () {
       var rb = document.getElementById('wrongBox');
       if (rb) remountWrong();
       var ed = document.getElementById('sqlEd');
-      if (ed) ed.focus();
+      if (ed && window.innerWidth > 900) ed.focus({preventScroll:true});
     }).catch(function (e) {
       engineReady = false;
       var st = document.getElementById('engineStatus');
       if (st) st.innerHTML = '<div class="verdict err"><b>❌ SQL 引擎加载失败：</b>' + esc(e.message || e) +
-        '<br><span class="muted">本模块需要联网加载 sql.js（CDN）。请检查网络后刷新。</span></div>';
+        '<br><span class="muted">请检查 vendor/sqljs 与 data 目录中的文件是否齐全。</span></div>';
     });
   }
 

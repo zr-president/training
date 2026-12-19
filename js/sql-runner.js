@@ -1,26 +1,26 @@
 /* SQL 执行引擎：懒加载 sql.js（浏览器内跑真实 SQLite）+ 结果集自动判分 */
 var SQLRunner = (function () {
-  var CDN = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/';
+  var LOCAL = 'vendor/sqljs/';
   var SQL = null, db = null, loading = null, ready = false, pristine = null;
 
   function loadScript(src) {
     return new Promise(function (res, rej) {
       var s = document.createElement('script');
-      s.src = src; s.onload = res; s.onerror = function () { rej(new Error('CDN 加载失败: ' + src)); };
+      s.src = src; s.onload = res; s.onerror = function () { rej(new Error('本地文件加载失败: ' + src)); };
       document.head.appendChild(s);
     });
   }
 
-  /* 懒加载：只有进入 SQL 模块才下载 sql.js 与数据集 */
+  /* 懒加载：只有进入 SQL 模块才加载 sql.js 与数据集 */
   function init(onStatus) {
     if (ready) return Promise.resolve();
     if (loading) return loading;
     loading = new Promise(function (resolve, reject) {
-      if (onStatus) onStatus('正在加载 SQL 引擎 (sql.js ~1.5MB)…');
-      loadScript(CDN + 'sql-wasm.js').then(function () {
+      if (onStatus) onStatus('正在加载 SQL 引擎 (本地 SQLite)…');
+      loadScript(LOCAL + 'sql-asm.js').then(function () {
         if (typeof initSqlJs !== 'function') throw new Error('sql.js 未正确加载');
         if (onStatus) onStatus('正在初始化数据库…');
-        return initSqlJs({ locateFile: function (f) { return CDN + f; } });
+        return initSqlJs({ locateFile: function (f) { return LOCAL + f; } });
       }).then(function (mod) {
         SQL = mod;
         if (typeof DATASET_SQL === 'undefined') {

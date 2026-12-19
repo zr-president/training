@@ -308,5 +308,5 @@ var PyCaseModule = (function () {
 
   function onShow() { refreshStats(); }
 
-  return { mount: mount, onShow: onShow };
+  return { mount: mount, onShow: onShow, select: selectCase };
 })();
